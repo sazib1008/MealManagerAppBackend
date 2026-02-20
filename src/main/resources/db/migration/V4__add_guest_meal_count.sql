@@ -1,0 +1,1 @@
+ALTER TABLE meal_preferences ADD COLUMN IF NOT EXISTS guest_count INT NOT NULL DEFAULT 0;

@@ -1,0 +1,176 @@
+{
+	"info": {
+		"_postman_id": "create-hall-provost-collection",
+		"name": "Create Hall as Provost",
+		"description": "Collection for creating a hall as a PROVOST user",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Register Provost User",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 200) {",
+							"    const jsonData = pm.response.json();",
+							"    pm.collectionVariables.set(\"access_token\", jsonData.accessToken);",
+							"    console.log(\"Access token saved:\", jsonData.accessToken);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"provost@example.com\",\n  \"password\": \"SecurePassword123!\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"phone\": \"+1234567890\",\n  \"gender\": \"MALE\",\n  \"roles\": [\"PROVOST\"]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/auth/register",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"auth",
+						"register"
+					]
+				},
+				"description": "Register a new user with PROVOST role. The access token will be automatically saved to collection variables."
+			},
+			"response": []
+		},
+		{
+			"name": "2. Login as Provost",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 200) {",
+							"    const jsonData = pm.response.json();",
+							"    pm.collectionVariables.set(\"access_token\", jsonData.accessToken);",
+							"    console.log(\"Access token saved:\", jsonData.accessToken);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"provost@example.com\",\n  \"password\": \"SecurePassword123!\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/auth/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				},
+				"description": "Login as an existing provost user. The access token will be automatically saved to collection variables."
+			},
+			"response": []
+		},
+		{
+			"name": "3. Create Hall (Full Details)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Shahidullah Hall\",\n  \"uniqueUsername\": \"shahidullah-hall\",\n  \"campusName\": \"Main Campus\",\n  \"description\": \"A residential hall for undergraduate students\",\n  \"address\": \"123 University Road, Dhaka\",\n  \"contactEmail\": \"shahidullah@university.edu\",\n  \"contactPhone\": \"+8801234567890\",\n  \"maxCapacity\": 500\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/halls",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"halls"
+					]
+				},
+				"description": "Create a new hall with all details. Requires PROVOST role and valid access token."
+			},
+			"response": []
+		},
+		{
+			"name": "4. Create Hall (Minimal)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Test Hall\",\n  \"uniqueUsername\": \"test-hall-001\",\n  \"maxCapacity\": 200\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/halls",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"halls"
+					]
+				},
+				"description": "Create a hall with only required fields (name and uniqueUsername). maxCapacity defaults to 100 if not provided."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
