@@ -55,7 +55,7 @@ class GroceryEstimationService(
             )
         }
         return GroceryEstimateResponse(
-            hallId = hallId,
+            hallId = hallId.toString(),
             date = date,
             totalMealUnits = totalMeals,
             items = items

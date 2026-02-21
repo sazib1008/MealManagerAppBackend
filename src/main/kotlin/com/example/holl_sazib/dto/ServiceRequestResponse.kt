@@ -7,30 +7,30 @@ import java.time.LocalDateTime
 import java.util.UUID
 
 data class ServiceRequestResponse(
-    val id: UUID,
-    val requestedById: UUID,
-    val hallId: UUID,
+    val id: String,
+    val requestedById: String,
+    val hallId: String,
     val type: ServiceRequestType,
     val description: String,
     val roomNumber: String?,
     val status: ServiceRequestStatus,
     val requestedAt: LocalDateTime,
     val respondedAt: LocalDateTime?,
-    val assignedToId: UUID?,
+    val assignedToId: String?,
     val resolutionNote: String?
 )
 
 fun ServiceRequest.toResponse() = ServiceRequestResponse(
-    id = this.id!!, 
-    requestedById = this.requestedBy.id!!, 
-    hallId = this.hall.id!!, 
+    id = this.id!!.toString(), 
+    requestedById = this.requestedBy.id!!.toString(), 
+    hallId = this.hall.id!!.toString(), 
     type = this.type, 
     description = this.description, 
     roomNumber = this.roomNumber, 
     status = this.status, 
     requestedAt = this.requestedAt, 
     respondedAt = this.respondedAt, 
-    assignedToId = this.assignedTo?.id, 
+    assignedToId = this.assignedTo?.id?.toString(), 
     resolutionNote = this.resolutionNote
 )
 

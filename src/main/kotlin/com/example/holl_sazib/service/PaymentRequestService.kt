@@ -26,9 +26,10 @@ class PaymentRequestService(
 ) {
 
     @Transactional
-    fun create(fromStudentId: UUID, toManagerId: UUID, hallId: UUID, amount: BigDecimal, note: String? = null): PaymentRequest {
+    fun create(fromStudentId: UUID, toManagerId: UUID?, hallId: UUID, amount: BigDecimal, note: String? = null): PaymentRequest {
         val fromStudent = userRepository.findById(fromStudentId).orElseThrow { ResourceNotFoundException("User", fromStudentId) }
-        val toManager = userRepository.findById(toManagerId).orElseThrow { ResourceNotFoundException("User", toManagerId) }
+        val finalManagerId = toManagerId ?: mealManagerTermRepository.findActiveManagerTermsForHall(hallId.toString(), LocalDateTime.now()).firstOrNull()?.student?.id ?: throw IllegalStateException("No active meal manager found for this hall to receive the request")
+        val toManager = userRepository.findById(finalManagerId).orElseThrow { ResourceNotFoundException("User", finalManagerId) }
         val hall = hallRepository.findById(hallId).orElseThrow { ResourceNotFoundException("Hall", hallId) }
         val request = PaymentRequest(
             fromStudent = fromStudent,
@@ -102,8 +103,25 @@ class PaymentRequestService(
      */
     @Transactional(readOnly = true)
     fun findByManagerTerm(managerTermId: UUID): List<PaymentRequest> {
-        val managerTerm = mealManagerTermRepository.findById(managerTermId)
+        // First verify the manager term exists
+        mealManagerTermRepository.findById(managerTermId)
             .orElseThrow { ResourceNotFoundException("MealManagerTerm", managerTermId) }
-        return paymentRequestRepository.findByManagerTerm(managerTerm)
+        // Then fetch payment requests using the eager-fetching method
+        return paymentRequestRepository.findByManagerTermId(managerTermId)
+    }
+
+    @Transactional(readOnly = true)
+    fun findActiveManagerRequests(managerId: UUID): List<PaymentRequest> {
+        val manager = userRepository.findById(managerId)
+            .orElseThrow { ResourceNotFoundException("User", managerId) }
+        
+        val activeTerm = mealManagerTermRepository.findByStudentAndIsActiveTrue(manager)
+            ?: throw ResourceNotFoundException("Active MealManagerTerm for User", managerId)
+        
+        // Find requests sent to this manager during their active term
+        val allRequestsToManager = paymentRequestRepository.findByToManager(manager)
+        return allRequestsToManager.filter { 
+            !it.requestDate.isBefore(activeTerm.startDate) && !it.requestDate.isAfter(activeTerm.endDate)
+        }
     }
 }

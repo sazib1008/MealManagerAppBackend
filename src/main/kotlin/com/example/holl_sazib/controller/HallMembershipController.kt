@@ -19,10 +19,10 @@ class HallMembershipController(
     @PostMapping("/halls/{hallId}/memberships/apply")
     @PreAuthorize("hasRole('STUDENT')")
     fun applyForMembership(
-        @PathVariable hallId: UUID,
+        @PathVariable hallId: String,
         @AuthenticationPrincipal user: User
     ): ResponseEntity<HallMembershipDto> {
-        val membership = hallMembershipService.applyForMembership(hallId, user.id!!)
+        val membership = hallMembershipService.applyForMembership(UUID.fromString(hallId), user.id!!)
         return ResponseEntity
             .status(org.springframework.http.HttpStatus.CREATED)
             .body(membership.toDto())
@@ -31,30 +31,30 @@ class HallMembershipController(
     @GetMapping("/halls/{hallId}/memberships/pending")
     @PreAuthorize("hasRole('PROVOST')")
     fun getPendingMemberships(
-        @PathVariable hallId: UUID,
+        @PathVariable hallId: String,
         @AuthenticationPrincipal user: User
     ): ResponseEntity<List<HallMembershipDto>> {
-        val list = hallMembershipService.findPendingByHall(hallId)
+        val list = hallMembershipService.findPendingByHall(UUID.fromString(hallId))
         return ResponseEntity.ok(list.map { it.toDto() })
     }
 
     @PostMapping("/memberships/{membershipId}/approve")
     @PreAuthorize("hasRole('PROVOST')")
     fun approve(
-        @PathVariable membershipId: UUID,
+        @PathVariable membershipId: String,
         @AuthenticationPrincipal user: User
     ): ResponseEntity<HallMembershipDto> {
-        val membership = hallMembershipService.approve(membershipId, user.id!!)
+        val membership = hallMembershipService.approve(UUID.fromString(membershipId), user.id!!)
         return ResponseEntity.ok(membership.toDto())
     }
 
     @PostMapping("/memberships/{membershipId}/reject")
     @PreAuthorize("hasRole('PROVOST')")
     fun reject(
-        @PathVariable membershipId: UUID,
+        @PathVariable membershipId: String,
         @AuthenticationPrincipal user: User
     ): ResponseEntity<HallMembershipDto> {
-        val membership = hallMembershipService.reject(membershipId, user.id!!)
+        val membership = hallMembershipService.reject(UUID.fromString(membershipId), user.id!!)
         return ResponseEntity.ok(membership.toDto())
     }
 }

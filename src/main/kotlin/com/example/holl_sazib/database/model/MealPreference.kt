@@ -33,13 +33,13 @@ class MealPreference(
     @Column(name = "guest_count", nullable = false)
     var guestCount: Int = 0
 ) {
-    /** Number of meal units: ON=1, OFF=0. DOUBLE treated as 1 for backward compatibility. */
+    /** Number of meal units: ON=1 unit (lunch+dinner), DOUBLE=2 units, OFF=0 */
     fun mealUnits(): Int = when (mealStatus) {
         MealStatus.ON -> 1
-        MealStatus.DOUBLE -> 1 // Treat DOUBLE as single meal (backward compatibility)
+        MealStatus.DOUBLE -> 2
         MealStatus.OFF -> 0
     }
-
-    /** True if student has meal ON (single meal per student) */
-    fun hasMeal(): Boolean = mealStatus == MealStatus.ON
+    
+    /** True if student has meal ON or DOUBLE */
+    fun hasMeal(): Boolean = mealStatus == MealStatus.ON || mealStatus == MealStatus.DOUBLE
 }

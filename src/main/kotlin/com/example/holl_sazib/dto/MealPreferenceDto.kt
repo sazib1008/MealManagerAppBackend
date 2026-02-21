@@ -7,8 +7,8 @@ import java.time.LocalDateTime
 import java.util.UUID
 
 data class MealPreferenceDto(
-    val id: UUID,
-    val studentId: UUID,
+    val id: String,
+    val studentId: String,
     val date: LocalDate,
     val mealStatus: MealStatus,
     val guestCount: Int,
@@ -16,8 +16,8 @@ data class MealPreferenceDto(
 )
 
 fun MealPreference.toDto() = MealPreferenceDto(
-    id = this.id!!,
-    studentId = this.student.id!!,
+    id = this.id!!.toString(),
+    studentId = this.student.id!!.toString(),
     date = this.date,
     mealStatus = this.mealStatus,
     guestCount = this.guestCount,

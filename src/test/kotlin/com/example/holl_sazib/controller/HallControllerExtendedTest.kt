@@ -18,7 +18,7 @@ import org.springframework.test.web.servlet.get
 import java.util.*
 
 @WebMvcTest(HallController::class)
-class HallControllerTest {
+class HallControllerExtendedTest {
 
     @Autowired
     private lateinit var mockMvc: MockMvc

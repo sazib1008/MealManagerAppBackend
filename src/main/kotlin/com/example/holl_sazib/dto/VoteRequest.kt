@@ -5,5 +5,5 @@ import java.util.UUID
 
 data class VoteRequest(
     @field:NotNull(message = "Option ID is required")
-    val optionId: UUID
+    val optionId: String
 )

@@ -7,7 +7,7 @@ data class JwtResponse(
     val accessToken: String,
     val refreshToken: String,
     val tokenType: String = "Bearer",
-    val id: UUID?,
+    val id: String?,
     val email: String,
     val roles: Set<Role>
 )

@@ -92,8 +92,10 @@ class FineTransactionService(
      */
     @Transactional(readOnly = true)
     fun findByManagerTerm(managerTermId: UUID): List<FineTransaction> {
-        val managerTerm = mealManagerTermRepository.findById(managerTermId)
+        // First verify the manager term exists
+        mealManagerTermRepository.findById(managerTermId)
             .orElseThrow { ResourceNotFoundException("MealManagerTerm", managerTermId) }
-        return fineTransactionRepository.findByManagerTerm(managerTerm)
+        // Then fetch fine transactions using the eager-fetching method
+        return fineTransactionRepository.findByManagerTermId(managerTermId)
     }
 }

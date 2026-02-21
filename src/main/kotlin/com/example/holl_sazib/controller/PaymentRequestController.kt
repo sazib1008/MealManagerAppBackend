@@ -24,14 +24,14 @@ class PaymentRequestController(
     @PostMapping("/halls/{hallId}/payment-requests")
     @PreAuthorize("hasRole('STUDENT')")
     fun create(
-        @PathVariable hallId: UUID,
+        @PathVariable hallId: String,
         @Valid @RequestBody request: CreatePaymentRequestDto,
         @AuthenticationPrincipal user: User
     ): ResponseEntity<PaymentRequestResponse> {
         val pr = paymentRequestService.create(
             fromStudentId = user.id!!,
-            toManagerId = request.toManagerId!!,
-            hallId = hallId,
+            toManagerId = request.toManagerId?.let { UUID.fromString(it) },
+            hallId = UUID.fromString(hallId),
             amount = request.amount!!,
             note = request.note
         )
@@ -40,30 +40,30 @@ class PaymentRequestController(
 
     @GetMapping("/payment-requests/{id}")
     @PreAuthorize("isAuthenticated()")
-    fun getById(@PathVariable id: UUID): ResponseEntity<PaymentRequestResponse> {
-        val pr = paymentRequestService.findById(id)
+    fun getById(@PathVariable id: String): ResponseEntity<PaymentRequestResponse> {
+        val pr = paymentRequestService.findById(UUID.fromString(id))
         return ResponseEntity.ok(pr.toResponse())
     }
 
     @PostMapping("/payment-requests/{id}/accept")
     @PreAuthorize("hasRole('MEAL_MANAGER') or hasRole('PROVOST')")
     fun accept(
-        @PathVariable id: UUID,
+        @PathVariable id: String,
         @RequestBody(required = false) body: RespondPaymentRequestDto?,
         @AuthenticationPrincipal user: User
     ): ResponseEntity<PaymentRequestResponse> {
-        val pr = paymentRequestService.accept(id, user.id!!, body?.note)
+        val pr = paymentRequestService.accept(UUID.fromString(id), user.id!!, body?.note)
         return ResponseEntity.ok(pr.toResponse())
     }
 
     @PostMapping("/payment-requests/{id}/reject")
     @PreAuthorize("hasRole('MEAL_MANAGER') or hasRole('PROVOST')")
     fun reject(
-        @PathVariable id: UUID,
+        @PathVariable id: String,
         @RequestBody(required = false) body: RespondPaymentRequestDto?,
         @AuthenticationPrincipal user: User
     ): ResponseEntity<PaymentRequestResponse> {
-        val pr = paymentRequestService.reject(id, user.id!!, body?.note)
+        val pr = paymentRequestService.reject(UUID.fromString(id), user.id!!, body?.note)
         return ResponseEntity.ok(pr.toResponse())
     }
 
@@ -74,14 +74,22 @@ class PaymentRequestController(
         return ResponseEntity.ok(BalanceResponse(balance))
     }
 
+    @GetMapping("/payment-requests/active-manager")
+    @PreAuthorize("hasRole('MEAL_MANAGER')")
+    fun getActiveManagerPaymentRequests(@AuthenticationPrincipal user: User): ResponseEntity<List<PaymentRequestResponse>> {
+        val requests = paymentRequestService.findActiveManagerRequests(user.id!!)
+            .map { it.toResponse() }
+        return ResponseEntity.ok(requests)
+    }
+
     /**
      * Get all payment requests handled by a specific manager term.
      * Useful for managers to see their transaction history during their term.
      */
     @GetMapping("/manager-terms/{managerTermId}/payment-requests")
     @PreAuthorize("hasRole('MEAL_MANAGER') or hasRole('PROVOST')")
-    fun getPaymentRequestsByManagerTerm(@PathVariable managerTermId: UUID): ResponseEntity<List<PaymentRequestResponse>> {
-        val requests = paymentRequestService.findByManagerTerm(managerTermId).map { it.toResponse() }
+    fun getPaymentRequestsByManagerTerm(@PathVariable managerTermId: String): ResponseEntity<List<PaymentRequestResponse>> {
+        val requests = paymentRequestService.findByManagerTerm(UUID.fromString(managerTermId)).map { it.toResponse() }
         return ResponseEntity.ok(requests)
     }
 }

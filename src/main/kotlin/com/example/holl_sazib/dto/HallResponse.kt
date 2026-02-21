@@ -5,7 +5,7 @@ import java.time.LocalDateTime
 import java.util.UUID
 
 data class HallResponse(
-    val id: UUID,
+    val id: String,
     val name: String,
     val uniqueUsername: String,
     val campusName: String?,
@@ -16,12 +16,12 @@ data class HallResponse(
     val maxCapacity: Int,
     val currentStudents: Int,
     val isActive: Boolean,
-    val authorityId: UUID?,
+    val authorityId: String?,
     val createdAt: LocalDateTime
 )
 
 fun Hall.toResponse() = HallResponse(
-    id = this.id!!, 
+    id = this.id!!.toString(), 
     name = this.name, 
     uniqueUsername = this.uniqueUsername, 
     campusName = this.campusName, 
@@ -32,7 +32,7 @@ fun Hall.toResponse() = HallResponse(
     maxCapacity = this.maxCapacity, 
     currentStudents = this.currentStudents, 
     isActive = this.isActive, 
-    authorityId = this.authority?.id, 
+    authorityId = this.authority?.id?.toString(), 
     createdAt = this.createdAt
 )
 

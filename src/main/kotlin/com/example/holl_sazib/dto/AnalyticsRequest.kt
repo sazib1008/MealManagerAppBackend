@@ -7,7 +7,7 @@ import java.util.UUID
 
 data class MonthlyExpenseRequest(
     @field:NotNull(message = "Hall ID is required")
-    val hallId: UUID,
+    val hallId: String,
     
     @field:Min(1, message = "Month must be between 1 and 12")
     @field:Max(12, message = "Month must be between 1 and 12")
@@ -19,7 +19,7 @@ data class MonthlyExpenseRequest(
 
 data class MealTrendsRequest(
     @field:NotNull(message = "Hall ID is required")
-    val hallId: UUID,
+    val hallId: String,
     
     @field:Min(1, message = "Month must be between 1 and 12")
     @field:Max(12, message = "Month must be between 1 and 12")
@@ -31,7 +31,7 @@ data class MealTrendsRequest(
 
 data class CollectionSummaryRequest(
     @field:NotNull(message = "Hall ID is required")
-    val hallId: UUID,
+    val hallId: String,
     
     @field:Min(1, message = "Month must be between 1 and 12")
     @field:Max(12, message = "Month must be between 1 and 12")
@@ -43,7 +43,7 @@ data class CollectionSummaryRequest(
 
 data class TopExpenseItemsRequest(
     @field:NotNull(message = "Hall ID is required")
-    val hallId: UUID,
+    val hallId: String,
     
     @field:Min(1, message = "Month must be between 1 and 12")
     @field:Max(12, message = "Month must be between 1 and 12")

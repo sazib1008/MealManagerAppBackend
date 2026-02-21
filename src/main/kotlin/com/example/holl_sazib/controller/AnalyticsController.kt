@@ -16,28 +16,28 @@ class AnalyticsController(
     @GetMapping("/monthly-expense")
     @PreAuthorize("hasRole('MEAL_MANAGER') or hasRole('PROVOST')")
     fun getMonthlyExpense(@Valid @ModelAttribute request: MonthlyExpenseRequest): ResponseEntity<List<DailyExpenseResponse>> {
-        val list = analyticsService.getMonthlyExpenseByDay(request.hallId, request.month, request.year)
+        val list = analyticsService.getMonthlyExpenseByDay(java.util.UUID.fromString(request.hallId), request.month, request.year)
         return ResponseEntity.ok(list)
     }
 
     @GetMapping("/meal-trends")
     @PreAuthorize("hasRole('MEAL_MANAGER') or hasRole('PROVOST')")
     fun getMealTrends(@Valid @ModelAttribute request: MealTrendsRequest): ResponseEntity<List<DailyMealCountResponse>> {
-        val list = analyticsService.getMealTrends(request.hallId, request.month, request.year)
+        val list = analyticsService.getMealTrends(java.util.UUID.fromString(request.hallId), request.month, request.year)
         return ResponseEntity.ok(list)
     }
 
     @GetMapping("/collection-summary")
     @PreAuthorize("hasRole('MEAL_MANAGER') or hasRole('PROVOST')")
     fun getCollectionSummary(@Valid @ModelAttribute request: CollectionSummaryRequest): ResponseEntity<CollectionSummaryResponse> {
-        val summary = analyticsService.getCollectionSummary(request.hallId, request.month, request.year)
+        val summary = analyticsService.getCollectionSummary(java.util.UUID.fromString(request.hallId), request.month, request.year)
         return ResponseEntity.ok(summary)
     }
 
     @GetMapping("/top-expense-items")
     @PreAuthorize("hasRole('MEAL_MANAGER') or hasRole('PROVOST')")
     fun getTopExpenseItems(@Valid @ModelAttribute request: TopExpenseItemsRequest): ResponseEntity<List<TopExpenseItemResponse>> {
-        val list = analyticsService.getTopExpenseItems(request.hallId, request.month, request.year, request.limit)
+        val list = analyticsService.getTopExpenseItems(java.util.UUID.fromString(request.hallId), request.month, request.year, request.limit)
         return ResponseEntity.ok(list)
     }
 }

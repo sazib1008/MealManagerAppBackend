@@ -66,7 +66,7 @@ class AnalyticsService(
         val totalCollected = accepted.fold(BigDecimal.ZERO) { acc, pr -> acc.add(pr.amount) }
         val totalPending = pending.fold(BigDecimal.ZERO) { acc, pr -> acc.add(pr.amount) }
         return CollectionSummaryResponse(
-            hallId = hallId,
+            hallId = hallId.toString(),
             month = month,
             year = year,
             totalCollected = totalCollected,

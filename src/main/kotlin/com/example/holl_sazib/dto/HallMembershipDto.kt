@@ -6,17 +6,17 @@ import java.time.LocalDateTime
 import java.util.UUID
 
 data class HallMembershipDto(
-    val id: UUID,
-    val hallId: UUID,
-    val studentId: UUID,
+    val id: String,
+    val hallId: String,
+    val studentId: String,
     val status: MembershipStatus,
     val joinedAt: LocalDateTime?
 )
 
 fun HallMembership.toDto() = HallMembershipDto(
-    id = this.id!!,
-    hallId = this.hall.id!!,
-    studentId = this.student.id!!,
+    id = this.id!!.toString(),
+    hallId = this.hall.id!!.toString(),
+    studentId = this.student.id!!.toString(),
     status = this.status,
     joinedAt = this.joinedAt
 )

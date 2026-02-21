@@ -97,6 +97,41 @@ interface OptimizedMealPreferenceRepository : JpaRepository<MealPreference, UUID
         @Param("start") start: LocalDate,
         @Param("end") end: LocalDate
     ): Long
+    
+    /** Sum of meal units for a single student in range: ON=1, DOUBLE=2, OFF=0 */
+    @Query(
+        value = """
+            SELECT COALESCE(SUM(
+                CASE mp.meal_status
+                    WHEN 'ON' THEN 1
+                    WHEN 'DOUBLE' THEN 2
+                    ELSE 0
+                END
+            ), 0) FROM meal_preferences mp
+            WHERE mp.student_id = :studentId
+            AND mp.date BETWEEN :start AND :end
+            """,
+        nativeQuery = true
+    )
+    fun sumMealUnitsByStudentIdAndDateBetween(
+        @Param("studentId") studentId: UUID,
+        @Param("start") start: LocalDate,
+        @Param("end") end: LocalDate
+    ): Long
+    
+    /** Sum of guest meals for a single student in range */
+    @Query(
+        value = """
+            SELECT COALESCE(SUM(mp.guest_count), 0) FROM meal_preferences mp
+            WHERE mp.student_id = :studentId AND mp.date BETWEEN :start AND :end
+            """,
+        nativeQuery = true
+    )
+    fun sumGuestMealsByStudentIdAndDateBetween(
+        @Param("studentId") studentId: UUID,
+        @Param("start") start: LocalDate,
+        @Param("end") end: LocalDate
+    ): Long
 }
 
 data class MealStatistics(

@@ -6,13 +6,12 @@ import java.math.BigDecimal
 import java.util.UUID
 
 data class CreatePaymentRequestDto(
-    @field:NotNull
-    val toManagerId: UUID?,
-
+    val toManagerId: String?,
+    
     @field:NotNull
     @field:DecimalMin("0.0", inclusive = false)
     val amount: BigDecimal?,
-
+    
     val note: String? = null
 )
 

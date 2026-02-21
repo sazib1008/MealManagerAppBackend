@@ -21,11 +21,11 @@ class FineTransactionController(
     @PostMapping("/students/{studentId}/refund")
     @PreAuthorize("hasRole('MEAL_MANAGER') or hasRole('PROVOST')")
     fun issueRefund(
-        @PathVariable studentId: UUID,
+        @PathVariable studentId: String,
         @Valid @RequestBody request: IssueRefundRequest,
         @AuthenticationPrincipal user: User
     ): ResponseEntity<FineTransactionResponse> {
-        val fine = fineTransactionService.issueRefund(studentId, request.amount, user.id!!, request.reason)
+        val fine = fineTransactionService.issueRefund(UUID.fromString(studentId), request.amount, user.id!!, request.reason)
         return ResponseEntity.ok(fine.toResponse())
     }
 
@@ -42,8 +42,8 @@ class FineTransactionController(
      */
     @GetMapping("/manager-terms/{managerTermId}/fine-transactions")
     @PreAuthorize("hasRole('MEAL_MANAGER') or hasRole('PROVOST')")
-    fun getFineTransactionsByManagerTerm(@PathVariable managerTermId: UUID): ResponseEntity<List<FineTransactionResponse>> {
-        val transactions = fineTransactionService.findByManagerTerm(managerTermId).map { it.toResponse() }
+    fun getFineTransactionsByManagerTerm(@PathVariable managerTermId: String): ResponseEntity<List<FineTransactionResponse>> {
+        val transactions = fineTransactionService.findByManagerTerm(UUID.fromString(managerTermId)).map { it.toResponse() }
         return ResponseEntity.ok(transactions)
     }
 }

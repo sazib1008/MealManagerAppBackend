@@ -6,7 +6,7 @@ import java.time.LocalDate
 import java.util.UUID
 
 data class GuestMealRequest(
-    val studentId: UUID? = null,  // Optional: if null, uses authenticated user's ID
+    val studentId: String? = null,  // Optional: if null, uses authenticated user's ID
 
     @field:NotNull
     val date: LocalDate?,

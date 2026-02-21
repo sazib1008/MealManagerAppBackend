@@ -10,7 +10,7 @@ import org.springframework.security.access.prepost.PreAuthorize
 import org.springframework.security.core.annotation.AuthenticationPrincipal
 import org.springframework.web.bind.annotation.*
 import jakarta.validation.Valid
-import java.util.UUID
+import java.util.*
 
 @RestController
 @RequestMapping("/api")
@@ -22,13 +22,13 @@ class ServiceRequestController(
     @PostMapping("/halls/{hallId}/service-requests")
     @PreAuthorize("hasRole('STUDENT')")
     fun create(
-        @PathVariable hallId: UUID,
+        @PathVariable hallId: String,
         @Valid @RequestBody request: CreateServiceRequestDto,
         @AuthenticationPrincipal user: User
     ): ResponseEntity<ServiceRequestResponse> {
         val sr = serviceRequestService.create(
             studentId = user.id!!,
-            hallId = hallId,
+            hallId = UUID.fromString(hallId),
             type = request.type!!,
             description = request.description!!,
             roomNumber = request.roomNumber
@@ -45,33 +45,33 @@ class ServiceRequestController(
 
     @GetMapping("/halls/{hallId}/service-requests")
     @PreAuthorize("hasRole('PROVOST') or hasRole('MEAL_MANAGER') or hasRole('ELECTRICIAN') or hasRole('PLUMBER')")
-    fun getByHall(@PathVariable hallId: UUID): ResponseEntity<List<ServiceRequestResponse>> {
-        val list = serviceRequestService.findByHall(hallId).map { serviceRequestMapper.toResponse(it) }
+    fun getByHall(@PathVariable hallId: String): ResponseEntity<List<ServiceRequestResponse>> {
+        val list = serviceRequestService.findByHall(UUID.fromString(hallId)).map { serviceRequestMapper.toResponse(it) }
         return ResponseEntity.ok(list)
     }
 
     @GetMapping("/service-requests/{id}")
     @PreAuthorize("isAuthenticated()")
-    fun getById(@PathVariable id: UUID): ResponseEntity<ServiceRequestResponse> {
-        val sr = serviceRequestService.findById(id)
+    fun getById(@PathVariable id: String): ResponseEntity<ServiceRequestResponse> {
+        val sr = serviceRequestService.findById(UUID.fromString(id))
         return ResponseEntity.ok(serviceRequestMapper.toResponse(sr))
     }
 
     @PatchMapping("/service-requests/{id}/status")
     @PreAuthorize("hasRole('PROVOST') or hasRole('ELECTRICIAN') or hasRole('PLUMBER')")
     fun updateStatus(
-        @PathVariable id: UUID,
+        @PathVariable id: String,
         @RequestParam status: ServiceRequestStatus,
         @Valid @RequestBody(required = false) body: UpdateServiceRequestStatusRequest?
     ): ResponseEntity<ServiceRequestResponse> {
-        val sr = serviceRequestService.updateStatus(id, status, body?.resolutionNote)
+        val sr = serviceRequestService.updateStatus(UUID.fromString(id), status, body?.resolutionNote)
         return ResponseEntity.ok(serviceRequestMapper.toResponse(sr))
     }
 
     @PostMapping("/service-requests/{id}/cancel")
     @PreAuthorize("hasRole('STUDENT')")
-    fun cancel(@PathVariable id: UUID, @AuthenticationPrincipal user: User): ResponseEntity<ServiceRequestResponse> {
-        val sr = serviceRequestService.cancel(id, user.id!!)
+    fun cancel(@PathVariable id: String, @AuthenticationPrincipal user: User): ResponseEntity<ServiceRequestResponse> {
+        val sr = serviceRequestService.cancel(UUID.fromString(id), user.id!!)
         return ResponseEntity.ok(serviceRequestMapper.toResponse(sr))
     }
 }

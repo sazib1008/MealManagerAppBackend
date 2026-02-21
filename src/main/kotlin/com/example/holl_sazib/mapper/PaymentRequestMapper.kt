@@ -26,10 +26,10 @@ class PaymentRequestMapper {
     
     fun toResponse(entity: PaymentRequest): PaymentRequestResponse {
         return PaymentRequestResponse(
-            id = entity.id!!,
-            fromStudentId = entity.fromStudent.id!!,
-            toManagerId = entity.toManager.id!!,
-            hallId = entity.hall.id!!,
+            id = entity.id!!.toString(),
+            fromStudentId = entity.fromStudent.id!!.toString(),
+            toManagerId = entity.toManager.id!!.toString(),
+            hallId = entity.hall.id!!.toString(),
             amount = entity.amount,
             status = entity.status,
             requestDate = entity.requestDate,

@@ -6,7 +6,7 @@ import java.util.UUID
 
 data class GroceryEstimateRequest(
     @field:NotNull(message = "Hall ID is required")
-    val hallId: UUID,
+    val hallId: String,
     
     val date: LocalDate? = null
 )

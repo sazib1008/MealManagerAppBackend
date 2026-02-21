@@ -20,11 +20,11 @@ class InventoryController(
     @PostMapping("/inventory")
     @PreAuthorize("hasRole('MEAL_MANAGER') or hasRole('PROVOST')")
     fun addStock(
-        @PathVariable hallId: UUID,
+        @PathVariable hallId: String,
         @Valid @RequestBody request: AddStockRequest
     ): ResponseEntity<InventoryItemResponse> {
         val item = inventoryService.addStock(
-            hallId,
+            UUID.fromString(hallId),
             request.itemName,
             request.quantity,
             request.unit,
@@ -36,24 +36,24 @@ class InventoryController(
     @PostMapping("/inventory/consume")
     @PreAuthorize("hasRole('MEAL_MANAGER') or hasRole('PROVOST')")
     fun consumeStock(
-        @PathVariable hallId: UUID,
+        @PathVariable hallId: String,
         @Valid @RequestBody request: ConsumeStockRequest
     ): ResponseEntity<InventoryItemResponse> {
-        val item = inventoryService.consumeStock(hallId, request.itemName, request.quantity)
+        val item = inventoryService.consumeStock(UUID.fromString(hallId), request.itemName, request.quantity)
         return ResponseEntity.ok(item.toResponse())
     }
 
     @GetMapping("/inventory")
     @PreAuthorize("isAuthenticated()")
-    fun getByHall(@PathVariable hallId: UUID): ResponseEntity<List<InventoryItemResponse>> {
-        val list = inventoryService.getByHall(hallId).map { it.toResponse() }
+    fun getByHall(@PathVariable hallId: String): ResponseEntity<List<InventoryItemResponse>> {
+        val list = inventoryService.getByHall(UUID.fromString(hallId)).map { it.toResponse() }
         return ResponseEntity.ok(list)
     }
 
     @GetMapping("/inventory/low-stock")
     @PreAuthorize("hasRole('MEAL_MANAGER') or hasRole('PROVOST')")
-    fun getLowStockAlerts(@PathVariable hallId: UUID): ResponseEntity<List<InventoryItemResponse>> {
-        val list = inventoryService.getLowStockAlerts(hallId).map { it.toResponse() }
+    fun getLowStockAlerts(@PathVariable hallId: String): ResponseEntity<List<InventoryItemResponse>> {
+        val list = inventoryService.getLowStockAlerts(UUID.fromString(hallId)).map { it.toResponse() }
         return ResponseEntity.ok(list)
     }
 }

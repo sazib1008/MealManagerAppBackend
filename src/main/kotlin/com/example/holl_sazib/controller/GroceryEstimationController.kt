@@ -19,7 +19,7 @@ class GroceryEstimationController(
     @PreAuthorize("hasRole('MEAL_MANAGER') or hasRole('PROVOST')")
     fun getEstimate(@Valid @ModelAttribute request: GroceryEstimateRequest): ResponseEntity<GroceryEstimateResponse> {
         val targetDate = request.date ?: LocalDate.now().plusDays(1)
-        val result = groceryEstimationService.getEstimate(request.hallId, targetDate)
+        val result = groceryEstimationService.getEstimate(java.util.UUID.fromString(request.hallId), targetDate)
         return ResponseEntity.ok(result)
     }
 }

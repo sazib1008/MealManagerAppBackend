@@ -5,6 +5,6 @@ import java.util.UUID
 
 data class VoteStatusResponse(
     val hasVoted: Boolean,
-    val currentOptionId: UUID?,
+    val currentOptionId: String?,
     val votedAt: LocalDateTime?
 )

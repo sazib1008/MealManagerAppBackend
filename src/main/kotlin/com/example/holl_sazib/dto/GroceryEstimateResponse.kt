@@ -5,7 +5,7 @@ import java.time.LocalDate
 import java.util.UUID
 
 data class GroceryEstimateResponse(
-    val hallId: UUID,
+    val hallId: String,
     val date: LocalDate,
     val totalMealUnits: Long,
     val items: List<GroceryEstimateItemResponse>

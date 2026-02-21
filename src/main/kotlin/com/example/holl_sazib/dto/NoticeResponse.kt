@@ -5,21 +5,21 @@ import java.time.LocalDateTime
 import java.util.UUID
 
 data class NoticeResponse(
-    val id: UUID,
-    val hallId: UUID,
+    val id: String,
+    val hallId: String,
     val title: String,
     val body: String?,
-    val authorId: UUID,
+    val authorId: String,
     val isPinned: Boolean,
     val createdAt: LocalDateTime
 )
 
 fun Notice.toResponse() = NoticeResponse(
-    id = this.id!!,
-    hallId = this.hall.id!!,
+    id = this.id!!.toString(),
+    hallId = this.hall.id!!.toString(),
     title = this.title,
     body = this.body,
-    authorId = this.author.id!!,
+    authorId = this.author.id!!.toString(),
     isPinned = this.isPinned,
     createdAt = this.createdAt
 )

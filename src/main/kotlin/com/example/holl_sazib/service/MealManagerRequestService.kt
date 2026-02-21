@@ -49,9 +49,30 @@ class MealManagerRequestService(
 
     @Transactional(readOnly = true)
     fun getPendingRequestsForHall(hallId: UUID): List<MealManagerRequest> {
-        val hall = hallRepository.findById(hallId)
-            .orElseThrow { NoSuchElementException("Hall not found: $hallId") }
-        return mealManagerRequestRepository.findByHallAndStatus(hall, MealManagerRequestStatus.PENDING)
+        return mealManagerRequestRepository.findByHallIdAndStatus(hallId, MealManagerRequestStatus.PENDING)
+    }
+    
+    @Transactional(readOnly = true)
+    fun getAllRequestsForHall(hallId: UUID, status: MealManagerRequestStatus?): List<MealManagerRequest> {
+        return mealManagerRequestRepository.findByHallIdAndStatus(hallId, status)
+    }
+    
+    @Transactional(readOnly = true)
+    fun getRequestById(requestId: UUID): MealManagerRequest {
+        val request = mealManagerRequestRepository.findByIdWithAssociations(requestId)
+            ?: throw NoSuchElementException("Meal manager request not found: $requestId")
+        return request
+    }
+    
+    @Transactional(readOnly = true)
+    fun getStudentRequests(studentId: UUID): List<MealManagerRequest> {
+        return mealManagerRequestRepository.findByStudentId(studentId)
+    }
+    
+    @Transactional(readOnly = true)
+    fun getRequestByIdAndHall(requestId: UUID, hallId: UUID): MealManagerRequest {
+        return mealManagerRequestRepository.findByIdAndHallId(requestId, hallId)
+            ?: throw NoSuchElementException("Meal manager request not found: $requestId for hall: $hallId")
     }
 
     @Transactional
@@ -60,8 +81,8 @@ class MealManagerRequestService(
             .orElseThrow { NoSuchElementException("Provost not found: $provostId") }
         require(provost.hasRole(Role.PROVOST)) { "Only PROVOST can approve meal manager request" }
 
-        val request = mealManagerRequestRepository.findById(requestId)
-            .orElseThrow { NoSuchElementException("Meal manager request not found: $requestId") }
+        val request = mealManagerRequestRepository.findByIdWithAssociations(requestId)
+            ?: throw NoSuchElementException("Meal manager request not found: $requestId")
         require(request.status == MealManagerRequestStatus.PENDING) {
             "Request is not pending (current: ${request.status})"
         }
@@ -85,8 +106,8 @@ class MealManagerRequestService(
             .orElseThrow { NoSuchElementException("Provost not found: $provostId") }
         require(provost.hasRole(Role.PROVOST)) { "Only PROVOST can reject meal manager request" }
 
-        val request = mealManagerRequestRepository.findById(requestId)
-            .orElseThrow { NoSuchElementException("Meal manager request not found: $requestId") }
+        val request = mealManagerRequestRepository.findByIdWithAssociations(requestId)
+            ?: throw NoSuchElementException("Meal manager request not found: $requestId")
         require(request.status == MealManagerRequestStatus.PENDING) {
             "Request is not pending (current: ${request.status})"
         }
@@ -96,4 +117,3 @@ class MealManagerRequestService(
         return mealManagerRequestRepository.save(request)
     }
 }
-

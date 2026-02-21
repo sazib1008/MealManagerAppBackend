@@ -21,11 +21,11 @@ class MealAttendanceMapper {
     
     fun toResponse(entity: MealAttendance): MealAttendanceResponse {
         return MealAttendanceResponse(
-            id = entity.id!!,
-            studentId = entity.student.id!!,
+            id = entity.id!!.toString(),
+            studentId = entity.student.id!!.toString(),
             attendanceDate = entity.attendanceDate,
             markedAt = entity.markedAt,
-            markedById = entity.markedBy?.id
+            markedById = entity.markedBy?.id?.toString()
         )
     }
     

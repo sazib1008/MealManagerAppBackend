@@ -21,12 +21,12 @@ class BazarExpenseController(
     @PostMapping("/bazar-expenses")
     @PreAuthorize("hasRole('MEAL_MANAGER') or hasRole('PROVOST')")
     fun addExpense(
-        @PathVariable hallId: UUID,
+        @PathVariable hallId: String,
         @Valid @RequestBody request: BazarExpenseRequest,
         @AuthenticationPrincipal user: User
     ): ResponseEntity<BazarExpenseResponse> {
         val expense = bazarExpenseService.addExpense(
-            hallId = hallId,
+            hallId = UUID.fromString(hallId),
             date = request.date!!,
             itemName = request.itemName!!,
             cost = request.cost!!,
@@ -41,20 +41,20 @@ class BazarExpenseController(
     @GetMapping("/bazar-expenses")
     @PreAuthorize("isAuthenticated()")
     fun getExpenses(
-        @PathVariable hallId: UUID,
+        @PathVariable hallId: String,
         @Valid @ModelAttribute request: GetExpensesRequest
     ): ResponseEntity<List<BazarExpenseResponse>> {
-        val expenses = bazarExpenseService.getExpensesByHallAndDateRange(hallId, request.start, request.end).map { bazarExpenseMapper.toResponse(it) }
+        val expenses = bazarExpenseService.getExpensesByHallAndDateRange(UUID.fromString(hallId), request.start, request.end).map { bazarExpenseMapper.toResponse(it) }
         return ResponseEntity.ok(expenses)
     }
 
     @GetMapping("/live-meal-rate")
     @PreAuthorize("isAuthenticated()")
     fun getLiveMealRate(
-        @PathVariable hallId: UUID,
+        @PathVariable hallId: String,
         @Valid @ModelAttribute request: GetLiveMealRateRequest
     ): ResponseEntity<LiveMealRateResponse> {
-        val result = bazarExpenseService.getLiveMealRate(hallId, request.start, request.end)
+        val result = bazarExpenseService.getLiveMealRate(UUID.fromString(hallId), request.start, request.end)
         return ResponseEntity.ok(result)
     }
 }

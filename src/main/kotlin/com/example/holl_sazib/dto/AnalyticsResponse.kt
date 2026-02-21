@@ -15,7 +15,7 @@ data class DailyMealCountResponse(
 )
 
 data class CollectionSummaryResponse(
-    val hallId: UUID,
+    val hallId: String,
     val month: Int,
     val year: Int,
     val totalCollected: BigDecimal,

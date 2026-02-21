@@ -25,16 +25,16 @@ class ServiceRequestMapper {
     
     fun toResponse(entity: ServiceRequest): ServiceRequestResponse {
         return ServiceRequestResponse(
-            id = entity.id!!, 
-            requestedById = entity.requestedBy.id!!, 
-            hallId = entity.hall.id!!, 
+            id = entity.id!!.toString(), 
+            requestedById = entity.requestedBy.id!!.toString(), 
+            hallId = entity.hall.id!!.toString(), 
             type = entity.type, 
             description = entity.description, 
             roomNumber = entity.roomNumber, 
             status = entity.status, 
             requestedAt = entity.requestedAt, 
             respondedAt = entity.respondedAt, 
-            assignedToId = entity.assignedTo?.id, 
+            assignedToId = entity.assignedTo?.id?.toString(), 
             resolutionNote = entity.resolutionNote
         )
     }

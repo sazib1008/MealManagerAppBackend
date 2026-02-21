@@ -231,13 +231,19 @@ ADMIN > HALL_AUTHORITY > MEAL_MANAGER > STUDENT > HALL_WORKER
 **Core Rule:** One meal entry per student per day.
 
 **Entry Structure:**
-- `hasMeal`: Boolean (student's own meal)
+- `mealStatus`: Enum (ON=1 meal unit, DOUBLE=2 meal units, OFF=0)
 - `guestCount`: Integer (0-10, configurable limit)
-- `totalMeals`: Calculated as `if (hasMeal) 1 + guestCount else guestCount`
+- `totalMeals`: Calculated as `mealUnits + guestCount`
 - `mealDate`: LocalDate (immutable after creation)
 
+**Meal Unit Definition:**
+- 1 meal unit = lunch + dinner combined
+- ON = 1 meal unit (student eats both lunch and dinner)
+- DOUBLE = 2 meal units (student eats both meals twice, or special arrangement)
+- OFF = 0 meal units (student doesn't eat)
+
 **Business Rules:**
-1. Student can only create one DailyMeal per day for their hall
+1. Student can only create one MealPreference per day for their hall
 2. Entry must be created before cut-off time (unless dining is locked)
 3. Once locked (after cut-off), entry becomes immutable
 4. Guest count has maximum limit (e.g., 10 per day)
@@ -254,10 +260,15 @@ ADMIN > HALL_AUTHORITY > MEAL_MANAGER > STUDENT > HALL_WORKER
 - Guest meals are included in manager reward calculation
 
 **Example:**
-- Student meal: 1
+- Student meal units: 1 (ON status)
 - Guest meals: 2
 - Total meals: 3
 - Charge: 3 × mealPrice
+
+**Manager Reward Calculation:**
+- Reward = Total meal units × 5.00 TK
+- Each meal unit (lunch+dinner) = 1 reward unit
+- DOUBLE status = 2 reward units
 
 ### 6.3 Immutable Meal Snapshots
 

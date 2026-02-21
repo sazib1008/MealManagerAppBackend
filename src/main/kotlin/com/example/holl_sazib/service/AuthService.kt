@@ -39,7 +39,7 @@ class AuthService(
         return JwtResponse(
             accessToken = accessToken,
             refreshToken = refreshToken.token,
-            id = user.id,
+            id = user.id?.toString(),
             email = user.email,
             roles = user.roles
         )
@@ -72,7 +72,7 @@ class AuthService(
         return JwtResponse(
             accessToken = accessToken,
             refreshToken = refreshToken.token,
-            id = user.id,
+            id = user.id?.toString(),
             email = user.email,
             roles = user.roles
         )
@@ -125,7 +125,7 @@ class AuthService(
         return JwtResponse(
             accessToken = newAccessToken,
             refreshToken = newRefreshToken.token,
-            id = user.id,
+            id = user.id?.toString(),
             email = user.email,
             roles = user.roles
         )

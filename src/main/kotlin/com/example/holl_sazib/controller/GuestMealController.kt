@@ -32,7 +32,7 @@ class GuestMealController(
         @Valid @RequestBody request: GuestMealRequest,
         @AuthenticationPrincipal user: User
     ): ResponseEntity<MealPreferenceDto> {
-        val studentId = request.studentId ?: user.id!!
+        val studentId = if (request.studentId != null) java.util.UUID.fromString(request.studentId) else user.id!!
         val preference = mealPreferenceService.setGuestMeal(studentId, request.date!!, request.guestCount)
         return ResponseEntity.ok(preference.toDto())
     }

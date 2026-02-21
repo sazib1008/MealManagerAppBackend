@@ -7,23 +7,23 @@ import java.time.LocalDateTime
 import java.util.UUID
 
 data class PollOptionResponse(
-    val id: UUID,
+    val id: String,
     val optionText: String,
     val voteCount: Int
 )
 
 fun PollOption.toResponse() = PollOptionResponse(
-    id = this.id!!,
+    id = this.id!!.toString(),
     optionText = this.optionText,
     voteCount = this.voteCount
 )
 
 data class PollResponse(
-    val id: UUID,
-    val hallId: UUID,
+    val id: String,
+    val hallId: String,
     val title: String,
     val description: String?,
-    val createdById: UUID,
+    val createdById: String,
     val deadline: LocalDateTime,
     val isActive: Boolean,
     val createdAt: LocalDateTime,
@@ -31,11 +31,11 @@ data class PollResponse(
 )
 
 fun Poll.toResponse(options: List<PollOptionResponse>? = null) = PollResponse(
-    id = this.id!!,
-    hallId = this.hall.id!!,
+    id = this.id!!.toString(),
+    hallId = this.hall.id!!.toString(),
     title = this.title,
     description = this.description,
-    createdById = this.createdBy.id!!,
+    createdById = this.createdBy.id!!.toString(),
     deadline = this.deadline,
     isActive = this.isActive,
     createdAt = this.createdAt,
@@ -43,17 +43,17 @@ fun Poll.toResponse(options: List<PollOptionResponse>? = null) = PollResponse(
 )
 
 data class VoteResponse(
-    val id: UUID,
-    val pollId: UUID,
-    val voterId: UUID,
-    val optionId: UUID,
+    val id: String,
+    val pollId: String,
+    val voterId: String,
+    val optionId: String,
     val votedAt: LocalDateTime
 )
 
 fun Vote.toResponse() = VoteResponse(
-    id = this.id!!,
-    pollId = this.poll.id!!,
-    voterId = this.voter.id!!,
-    optionId = this.selectedOption.id!!,
+    id = this.id!!.toString(),
+    pollId = this.poll.id!!.toString(),
+    voterId = this.voter.id!!.toString(),
+    optionId = this.selectedOption.id!!.toString(),
     votedAt = this.votedAt
 )

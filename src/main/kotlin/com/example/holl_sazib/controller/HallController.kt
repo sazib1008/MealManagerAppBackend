@@ -32,7 +32,7 @@ class HallController(
         if (user.hasCreatedHall()) {
             return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(HallResponse(
-                    id = UUID.randomUUID(), // dummy ID for error response
+                    id = UUID.randomUUID().toString(), // dummy ID for error response
                     name = "",
                     uniqueUsername = "",
                     campusName = null,
@@ -55,7 +55,7 @@ class HallController(
             // Handle username conflicts and other validation errors
             return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(HallResponse(
-                    id = UUID.randomUUID(), // dummy ID for error response
+                    id = UUID.randomUUID().toString(), // dummy ID for error response
                     name = "",
                     uniqueUsername = "",
                     campusName = null,
@@ -107,7 +107,7 @@ class HallController(
     }
     
     @GetMapping("/my-hall")
-    @PreAuthorize("hasRole('PROVOST')")
+//    @PreAuthorize("hasRole('PROVOST')")
     fun getMyCreatedHall(
         @AuthenticationPrincipal user: User
     ): ResponseEntity<HallResponse?> {

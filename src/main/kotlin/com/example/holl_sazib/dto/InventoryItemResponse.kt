@@ -6,8 +6,8 @@ import java.time.LocalDateTime
 import java.util.UUID
 
 data class InventoryItemResponse(
-    val id: UUID,
-    val hallId: UUID,
+    val id: String,
+    val hallId: String,
     val itemName: String,
     val quantity: BigDecimal,
     val unit: String,
@@ -17,8 +17,8 @@ data class InventoryItemResponse(
 )
 
 fun InventoryItem.toResponse() = InventoryItemResponse(
-    id = this.id!!,
-    hallId = this.hall.id!!,
+    id = this.id!!.toString(),
+    hallId = this.hall.id!!.toString(),
     itemName = this.itemName,
     quantity = this.quantity,
     unit = this.unit,

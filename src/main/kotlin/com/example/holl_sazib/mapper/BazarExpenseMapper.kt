@@ -26,15 +26,15 @@ class BazarExpenseMapper {
     
     fun toResponse(entity: BazarExpense): BazarExpenseResponse {
         return BazarExpenseResponse(
-            id = entity.id!!,
-            hallId = entity.hall.id!!,
+            id = entity.id!!.toString(),
+            hallId = entity.hall.id!!.toString(),
             date = entity.date,
             itemName = entity.itemName,
             cost = entity.cost,
             details = entity.details,
             quantity = entity.quantity,
             unit = entity.unit,
-            addedById = entity.addedBy.id!!
+            addedById = entity.addedBy.id!!.toString()
         )
     }
     
